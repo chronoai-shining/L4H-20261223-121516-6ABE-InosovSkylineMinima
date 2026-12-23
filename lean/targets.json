@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "4cd88a8d1860ffcf4707ff81485c933890e48c10b319ac5fb9f604e7cb2c41f1",
-      "source": {
-        "revision": "521d311eee6c7470642e9de121e93a991ad61908",
-        "path": "README.md",
-        "sha256": "fe77db0234fa39c66d224b5a10bd54f9fc6dd79c62844978850ddb7ec009a5e7",
-        "authors": [
-          "Dmytro Inosov"
-        ],
-        "locator": "OEIS A401614, revision fourteen, lines two to six, ten and forty three. The data at indices zero through thirty five and the example with four buildings.",
-        "prior_credit": "Dmytro Inosov supplied the table, the example and the search program. Malcolm McBratney later reported reproducing the table in two searches with a shared bound."
-      },
       "reading": {
         "en": {
           "statement": "Place $n$ buildings at positions $1,\\ldots,n$ with nonnegative integer heights $h_1,\\ldots,h_n$. Buildings at $i<j$ see each other when every rooftop $(k,h_k)$ with $i<k<j$ lies on or below the segment joining $(i,h_i)$ and $(j,h_j)$. A skyline is valid if each building sees exactly as many other buildings, counting both sides together, as its own height. Let $a(n)$ be the minimum of $\\sum_{i=1}^n h_i$ over valid skylines.\n\nFor $n=0,\\ldots,35$, the successive values of $a(n)$ are\n\n$(0,0,2,4,6,10,14,16,20,22,26,30)$\n\n$(34,38,42,44,48,52,56,58,62,66,70,74)$\n\n$(78,82,86,90,92,96,100,104,108,110,118,122)$\n\nAt $n=4$ the skyline $(1,2,2,1)$ is valid and attains the minimum $6$.",
@@ -35,7 +23,43 @@
           "title": "至多三十五栋楼的天际线的最小总高度",
           "value": "这道有限问题要求逐项检验可行性和最优性。仅有一般的增长下界还不能确定这些数值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The thirty six list entries were matched to the source in order. The finite index makes the default value unreachable. The positions numbered zero and three are the two endpoints in the four-building witness. The later reported value at size thirty six is outside the table.",
+        "correspondence": {
+          "conclusion": "Each listed value is achieved and is a lower bound. The stated four buildings meet the visibility requirement at total height six.",
+          "correspondence": "The Lean positions start at zero. Only differences occur in the line test. With endpoints ordered, all three natural subtractions are nonnegative. Multiplication by the positive horizontal distance gives the weak inequality. The two orientations count all distinct visible neighbours exactly once. A minimum requires an attaining valid skyline and a lower bound for every valid skyline of that size. The thirty six list entries were matched to the source in order. The finite index makes the default value unreachable. The positions numbered zero and three are the two endpoints in the four-building witness. The later reported value at size thirty six is outside the table.",
+          "definitions": "Buildings are equally spaced. Collinear rooftops permit visibility. A building never counts itself. The positions are fixed and all heights can be chosen anew at each size.",
+          "hypotheses": "All thirty six indices, including zero. At size four the particular witness is part of the claim.",
+          "reviewer": "site-review-B_4K03FMJCZG_8bvpuUPSxhodM7il-OsX9wipR7ezdQ",
+          "scope": "The thirty six list entries were matched to the source in order. The finite index makes the default value unreachable. The positions numbered zero and three are the two endpoints in the four-building witness. The later reported value at size thirty six is outside the table.",
+          "source_statement": "Place $n$ buildings at positions $1,\\ldots,n$ with nonnegative integer heights $h_1,\\ldots,h_n$. Buildings at $i<j$ see each other when every rooftop $(k,h_k)$ with $i<k<j$ lies on or below the segment joining $(i,h_i)$ and $(j,h_j)$. A skyline is valid if each building sees exactly as many other buildings, counting both sides together, as its own height. Let $a(n)$ be the minimum of $\\sum_{i=1}^n h_i$ over valid skylines.\n\nFor $n=0,\\ldots,35$, the successive values of $a(n)$ are\n\n$(0,0,2,4,6,10,14,16,20,22,26,30)$\n\n$(34,38,42,44,48,52,56,58,62,66,70,74)$\n\n$(78,82,86,90,92,96,100,104,108,110,118,122)$\n\nAt $n=4$ the skyline $(1,2,2,1)$ is valid and attains the minimum $6$."
+        },
+        "dependencies": "Natural numbers, finite index types, ordered positions, cardinalities, finite sums and list indices.",
+        "domains": "Buildings are equally spaced. Collinear rooftops permit visibility. A building never counts itself. The positions are fixed and all heights can be chosen anew at each size.",
+        "evidence": {
+          "audit_sha256": "0fe3bd0ea4c1c80905d9306c1dcd695d1c164e92d58f2db0e1698678abfeb01b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e02d979d340096f9f5305a473e3b6bc4fd8c5294cdb41a5c328ca3738b5ddcb"
+        },
+        "nonvacuity": "Equal heights of one less than the number of buildings give a valid skyline for every positive size, as in the cited theorem on constant heights. The empty skyline has sum zero. Each height is bounded by the number of other buildings.",
+        "preparer": "site-publication-521d311eee6c7470642e9de121e93a991ad61908",
+        "reviewer": "site-review-B_4K03FMJCZG_8bvpuUPSxhodM7il-OsX9wipR7ezdQ",
+        "source_sha256": "fe77db0234fa39c66d224b5a10bd54f9fc6dd79c62844978850ddb7ec009a5e7",
+        "target_digest": "4cd88a8d1860ffcf4707ff81485c933890e48c10b319ac5fb9f604e7cb2c41f1"
+      },
+      "source": {
+        "authors": [
+          "Dmytro Inosov"
+        ],
+        "locator": "OEIS A401614, revision fourteen, lines two to six, ten and forty three. The data at indices zero through thirty five and the example with four buildings.",
+        "path": "README.md",
+        "prior_credit": "Dmytro Inosov supplied the table, the example and the search program. Malcolm McBratney later reported reproducing the table in two searches with a shared bound.",
+        "revision": "521d311eee6c7470642e9de121e93a991ad61908",
+        "sha256": "fe77db0234fa39c66d224b5a10bd54f9fc6dd79c62844978850ddb7ec009a5e7"
+      },
+      "state": "ready",
+      "target_digest": "4cd88a8d1860ffcf4707ff81485c933890e48c10b319ac5fb9f604e7cb2c41f1"
     }
   }
 }
