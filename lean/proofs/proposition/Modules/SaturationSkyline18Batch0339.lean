@@ -1,0 +1,92 @@
+import SaturationSplit
+import Mathlib.Tactic.IntervalCases
+import SaturationSkyline18Batch0338
+import SaturationSkyline18Batch0339Leaves
+
+private theorem split_1_2_3_0_3_0 : saturationSearch 18 12 (List.toArray [2, 4, 5, 2, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1]) (List.toArray [1, 2, 3, 2, 3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) (List.toArray [some 1, some 2, some 4, some 4, some 5, none, none, none, none, none, none, none, none, none, none, none, none, none]) 11 = false := by
+  apply saturation_step_false (hi := by decide)
+  intro v hv
+  interval_cases v
+  · exact skyline18_slope_branch_1_2_3_0_3_0_0
+  · exact skyline18_slope_branch_1_2_3_0_3_0_1
+  · exact skyline18_slope_branch_1_2_3_0_3_0_2
+  · exact skyline18_slope_branch_1_2_3_0_3_0_3
+  · exact skyline18_slope_branch_1_2_3_0_3_0_4
+  · exact skyline18_slope_branch_1_2_3_0_3_0_5
+  · exact skyline18_slope_branch_1_2_3_0_3_0_6
+  · exact skyline18_slope_branch_1_2_3_0_3_0_7
+  · exact skyline18_slope_branch_1_2_3_0_3_0_8
+  · exact skyline18_slope_branch_1_2_3_0_3_0_9
+  · exact skyline18_slope_branch_1_2_3_0_3_0_10
+  · exact skyline18_slope_branch_1_2_3_0_3_0_11
+
+theorem skyline18_slope_branch_1_2_3_0_3_0 : saturationBranch 12 (List.toArray [2, 4, 5, 2, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1]) (List.toArray [1, 2, 3, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) (List.toArray [some 1, some 2, some 4, some 4, none, none, none, none, none, none, none, none, none, none, none, none, none, none]) 11 (5 : Fin 18) 0 = false := by
+  apply saturationBranch_false
+  exact split_1_2_3_0_3_0
+
+private theorem split_1_2_3_0_3 : saturationSearch 18 13 (List.toArray [2, 4, 5, 2, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1]) (List.toArray [1, 2, 3, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) (List.toArray [some 1, some 2, some 4, some 4, none, none, none, none, none, none, none, none, none, none, none, none, none, none]) 11 = false := by
+  apply saturation_step_false (hi := by decide)
+  intro v hv
+  interval_cases v
+  · exact skyline18_slope_branch_1_2_3_0_3_0
+  · exact skyline18_slope_branch_1_2_3_0_3_1
+  · exact skyline18_slope_branch_1_2_3_0_3_2
+  · exact skyline18_slope_branch_1_2_3_0_3_3
+  · exact skyline18_slope_branch_1_2_3_0_3_4
+  · exact skyline18_slope_branch_1_2_3_0_3_5
+  · exact skyline18_slope_branch_1_2_3_0_3_6
+  · exact skyline18_slope_branch_1_2_3_0_3_7
+  · exact skyline18_slope_branch_1_2_3_0_3_8
+  · exact skyline18_slope_branch_1_2_3_0_3_9
+  · exact skyline18_slope_branch_1_2_3_0_3_10
+  · exact skyline18_slope_branch_1_2_3_0_3_11
+
+theorem skyline18_slope_branch_1_2_3_0_3 : saturationBranch 13 (List.toArray [2, 4, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1]) (List.toArray [1, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) (List.toArray [some 1, some 2, some 3, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none]) 14 (4 : Fin 18) 3 = false := by
+  apply saturationBranch_false
+  exact split_1_2_3_0_3
+
+private theorem split_1_2_3_0 : saturationSearch 18 14 (List.toArray [2, 4, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1]) (List.toArray [1, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) (List.toArray [some 1, some 2, some 3, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none]) 14 = false := by
+  apply saturation_step_false (hi := by decide)
+  intro v hv
+  interval_cases v
+  · exact skyline18_slope_branch_1_2_3_0_0
+  · exact skyline18_slope_branch_1_2_3_0_1
+  · exact skyline18_slope_branch_1_2_3_0_2
+  · exact skyline18_slope_branch_1_2_3_0_3
+  · exact skyline18_slope_branch_1_2_3_0_4
+  · exact skyline18_slope_branch_1_2_3_0_5
+  · exact skyline18_slope_branch_1_2_3_0_6
+  · exact skyline18_slope_branch_1_2_3_0_7
+  · exact skyline18_slope_branch_1_2_3_0_8
+  · exact skyline18_slope_branch_1_2_3_0_9
+  · exact skyline18_slope_branch_1_2_3_0_10
+  · exact skyline18_slope_branch_1_2_3_0_11
+  · exact skyline18_slope_branch_1_2_3_0_12
+  · exact skyline18_slope_branch_1_2_3_0_13
+  · exact skyline18_slope_branch_1_2_3_0_14
+
+theorem skyline18_slope_branch_1_2_3_0 : saturationBranch 14 (List.toArray [2, 4, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1]) (List.toArray [1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) (List.toArray [some 1, some 2, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none]) 14 (3 : Fin 18) 0 = false := by
+  apply saturationBranch_false
+  exact split_1_2_3_0
+
+private theorem split_1_2_3_1_1 : saturationSearch 18 13 (List.toArray [2, 4, 5, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1]) (List.toArray [1, 2, 3, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) (List.toArray [some 1, some 2, some 4, some 4, none, none, none, none, none, none, none, none, none, none, none, none, none, none]) 12 = false := by
+  apply saturation_step_false (hi := by decide)
+  intro v hv
+  interval_cases v
+  · exact skyline18_slope_branch_1_2_3_1_1_0
+  · exact skyline18_slope_branch_1_2_3_1_1_1
+  · exact skyline18_slope_branch_1_2_3_1_1_2
+  · exact skyline18_slope_branch_1_2_3_1_1_3
+  · exact skyline18_slope_branch_1_2_3_1_1_4
+  · exact skyline18_slope_branch_1_2_3_1_1_5
+  · exact skyline18_slope_branch_1_2_3_1_1_6
+  · exact skyline18_slope_branch_1_2_3_1_1_7
+  · exact skyline18_slope_branch_1_2_3_1_1_8
+  · exact skyline18_slope_branch_1_2_3_1_1_9
+  · exact skyline18_slope_branch_1_2_3_1_1_10
+  · exact skyline18_slope_branch_1_2_3_1_1_11
+  · exact skyline18_slope_branch_1_2_3_1_1_12
+
+theorem skyline18_slope_branch_1_2_3_1_1 : saturationBranch 13 (List.toArray [2, 4, 5, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1]) (List.toArray [1, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) (List.toArray [some 1, some 2, some 3, none, none, none, none, none, none, none, none, none, none, none, none, none, none, none]) 13 (4 : Fin 18) 1 = false := by
+  apply saturationBranch_false
+  exact split_1_2_3_1_1
